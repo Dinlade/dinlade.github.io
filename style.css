@@ -1,0 +1,220 @@
+@font-face {
+  font-family: Fira;
+  src: url(assets/body.ttf);
+  font-display: swap;
+}
+@font-face {
+  font-family: Display;
+  src: url(assets/title.ttf);
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --ink: #0c191f;
+  --line: #34464a;
+  --paper: #fff8eb;
+  --orange: #ff993e;
+  --muted: #b6c7c9;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, p { margin: 0 }
+body { background: var(--ink); color: var(--paper); font: 18px/1.38 Fira, sans-serif }
+a { color: inherit; text-decoration: none }
+button { color: inherit; font: inherit; border: 0; background: none; padding: 0; cursor: pointer }
+:focus-visible { outline: 3px solid #ffd391; outline-offset: 4px }
+svg { width: 21px; height: 21px }
+.icons { position: absolute; width: 0; height: 0 }
+img { display: block }
+h1, h2, .brand { font: 1em/1 Display, sans-serif }
+.wrap { width: min(1180px, 88%); margin-inline: auto }
+header { background: #0b181e; border-bottom: 1px solid #ffffff24 }
+.bar, .brand, nav, .social, .social a, .actions, .actions a, .picker, .section-title, .contacts, .fineprint, .light-controls {
+  display: flex;
+  align-items: center;
+}
+.bar, .section-title, .contacts, .light-controls { justify-content: space-between }
+.bar { height: 74px }
+.brand { gap: 10px; text-transform: uppercase; font-size: 26px; letter-spacing: .01em }
+nav { gap: clamp(24px, 3.2vw, 52px) }
+.social { gap: 22px; color: #d6e0df; font-size: 16px }
+.social a { gap: 7px; min-height: 44px }
+nav a:hover, .social a:hover, .fineprint a:hover { color: var(--orange) }
+
+.hero {
+  background:
+    linear-gradient(0deg, var(--ink), transparent 25%),
+    linear-gradient(90deg, #041318eb, #041318aa 25%, #08161a20 55%, transparent 85%),
+    url(assets/valley.webp) 50% 41% / cover;
+}
+.hero .wrap { padding-block: clamp(58px, 5.2vw, 100px) clamp(145px, 11vw, 210px) }
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #ffd59b;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  font-size: 16px;
+}
+.kicker::before {
+  content: "";
+  width: 27px;
+  height: 14px;
+  margin-left: 3px;
+  transform: skew(-23deg);
+  background: repeating-linear-gradient(90deg, var(--orange) 0 6px, transparent 6px 10px);
+}
+h1 {
+  font-size: clamp(85px, 8.4vw, 128px);
+  text-transform: uppercase;
+  line-height: .88;
+  margin-block: 20px;
+  text-shadow: 0 3px 14px #091c2152;
+}
+h1 span { color: var(--orange) }
+.story { max-width: 375px; font-size: 22px; text-wrap: pretty; text-shadow: 0 2px 6px #000b }
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: -90px;
+  scroll-margin-top: 20px;
+}
+article {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px 23px;
+  background: linear-gradient(145deg, #20363c, #12252d 75%);
+  border: 1px solid #ffffff30;
+  border-radius: 20px;
+  padding: clamp(22px, 2.15vw, 32px);
+  box-shadow: 0 15px 32px #05101540;
+}
+.game-icon {
+  grid-row: span 2;
+  width: clamp(92px, 8.4vw, 114px);
+  height: auto;
+  border-radius: 23%;
+  box-shadow: 0 5px 16px #04101959;
+}
+.game-title { align-self: end }
+.game-title h2 { font-size: clamp(30px, 2.6vw, 40px); text-wrap: balance }
+.game-title p { margin-top: 6px; color: #ffc078; font-size: 17px }
+i { display: inline-block; vertical-align: middle; width: 4px; height: 4px; border-radius: 50%; background: currentColor; margin: 0 7px 3px }
+.intro { color: #d6e1e1; align-self: start; text-wrap: pretty; line-height: 1.33 }
+.actions { grid-column: 1/-1; gap: 14px; align-self: end; margin-top: 12px }
+.actions a {
+  justify-content: center;
+  gap: 9px;
+  border-radius: 10px;
+  height: 50px;
+}
+.download { flex: 1.4; color: #231607; background: linear-gradient(#ffab53, #ff9034); box-shadow: inset 0 1px #ffcc8a, 0 3px #bd5416 }
+.download:hover { filter: brightness(1.1) }
+.download:active { transform: translateY(2px); box-shadow: none }
+.preview { flex: 1; border: 1px solid #53676d; background: #ffffff04 }
+.preview:hover, .lightbox button:hover { background: #31484f }
+
+.gallery { padding-block: 62px 76px; scroll-margin-top: 8px }
+.section-title { margin-bottom: 24px; gap: 20px }
+.section-title h2, .contacts h2 { font-size: 42px }
+.picker { border: 1px solid var(--line); background: #081318; border-radius: 12px; padding: 4px; gap: 4px }
+.picker button { padding: 9px 18px; color: var(--muted); border-radius: 8px; font-size: 17px }
+.picker button:hover { color: white }
+.picker [aria-pressed=true] { background: #294149; color: #fff8ec }
+.pictures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px }
+.pictures + .pictures { margin-top: 20px }
+.pictures a { overflow: hidden; border-radius: 13px; border: 1px solid #ffffff35; cursor: zoom-in }
+.pictures img { width: 100%; height: auto }
+.pictures a:hover { border-color: var(--orange) }
+footer { background: #081419; border-top: 1px solid var(--line) }
+.contacts { padding-block: 42px; gap: 30px }
+.contacts h2 { font-size: 34px }
+.contacts p { color: var(--muted); margin-top: 10px; max-width: 480px }
+.mail { color: var(--orange); font-size: 23px }
+.mail:hover { text-decoration: underline }
+.fineprint { border-top: 1px solid var(--line); padding-block: 24px; gap: 24px; font-size: 16px; color: var(--muted) }
+.fineprint span { margin-right: auto }
+body:has(dialog[open]) { overflow: hidden }
+dialog { background: transparent; padding: 0; border: 0; max-width: 100%; max-height: 100%; color: var(--paper) }
+dialog::backdrop { background: #030d12f2 }
+.lightbox { width: min(94vw, 1500px); text-align: center; padding: 8px }
+.lightbox img { max-width: 100%; max-height: calc(100dvh - 162px); margin: 8px auto 16px }
+.lightbox button { display: grid; place-items: center; background: #1b323c; border-radius: 50%; width: 44px; height: 44px; flex-shrink: 0 }
+.close { margin-left: auto; font-size: 30px }
+.prev svg { transform: rotate(180deg) }
+.light-controls { max-width: 600px; margin: auto; gap: 12px; font-size: 16px; line-height: 1.2 }
+
+@media (max-width: 1080px) {
+  .wrap { width: 92% }
+  .social span { display: none }
+  .social { gap: 8px }
+  .social a { width: 40px; justify-content: center }
+  .games { gap: 18px }
+  article { gap: 14px 18px }
+  .game-icon { grid-row: auto; width: 78px }
+  .game-title { align-self: center }
+  .intro { grid-column: 1/-1 }
+  .actions { margin-top: 3px }
+  .actions a { font-size: 17px }
+}
+@media (max-width: 840px) {
+  .hero { background-position: center, center, 65% 45% }
+  .hero .wrap { padding-block: 56px 112px }
+  .games { margin-top: -58px }
+  .game-icon { width: 65px }
+  .game-title h2 { font-size: 26px }
+  .game-title p { font-size: 15px }
+  article { padding: 18px; gap: 14px }
+  .actions { gap: 8px }
+  .actions a { font-size: 16px; gap: 5px }
+  .contacts { flex-direction: column; align-items: flex-start; gap: 18px }
+  .fineprint { flex-wrap: wrap; gap: 14px }
+}
+@media (max-width: 735px) {
+  nav { display: none }
+  .bar { height: 62px }
+  .brand { font-size: 23px; gap: 7px }
+  .brand img { width: 36px; height: auto }
+  .hero {
+    background:
+      linear-gradient(0deg, var(--ink) 3%, #071920e8 26%, #07192060 56%, transparent 77%),
+      linear-gradient(60deg, #071920a6, transparent 72%),
+      url(assets/valley.webp) 84% top / auto clamp(340px, 68vw, 450px) no-repeat;
+  }
+  .hero .wrap { padding-block: clamp(162px, 35vw, 230px) 36px }
+  .kicker { font-size: 14px }
+  h1 { font-size: clamp(60px, 16vw, 85px); margin-block: 13px }
+  .story { font-size: 19px; max-width: 330px }
+  .games { grid-template-columns: 1fr; margin-top: 0 }
+  .game-icon { width: clamp(64px, 19vw, 88px) }
+  .game-title h2 { font-size: clamp(25px, 6.7vw, 34px) }
+  .game-title p { margin-top: 5px; font-size: 16px }
+  .intro { font-size: 17px }
+  article { padding: 18px 17px 20px; border-radius: 16px }
+  .actions a { height: 46px }
+  .gallery { padding-block: 42px 48px }
+  .section-title { flex-direction: column; align-items: stretch; gap: 15px; margin-bottom: 18px }
+  .section-title h2, .contacts h2 { font-size: 32px }
+  .picker button { padding: 10px 0; flex: 1 }
+  .pictures { grid-template-columns: 1fr; gap: 12px }
+  .pictures.portrait { grid-template-columns: repeat(3, 1fr); gap: 7px }
+  .pictures a { border-radius: 9px }
+  .contacts { padding-block: 32px }
+  .fineprint { flex-direction: column; align-items: flex-start }
+}
+@media (max-width: 375px) {
+  .actions a { font-size: 15px }
+  .actions svg { width: 17px }
+  .game-title h2 { font-size: 24px }
+  .picker button, .game-title p { font-size: 14px }
+  article { padding-inline: 12px; column-gap: 10px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  .pictures img { transition: transform .24s }
+  .pictures a:hover img { transform: scale(1.035) }
+}
