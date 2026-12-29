@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c1a20">
-  <title>Истории Заречного — Industrial Empire и Заречный: три в ряд</title>
-  <meta name="description" content="Две игры для Android об одном промышленном городе. Постройте завод в Industrial Empire или восстановите шесть районов в «Заречный: три в ряд». Скриншоты, ссылки на RuStore и поддержка.">
+  <title>Истории Заречного — Industrial Empire, Заречный: три в ряд и Почта Жужи</title>
+  <meta name="description" content="Три игры для Android об одном городе. Запустите завод, восстановите районы Заречного или разгадайте кроссворды в «Почте Жужи». Скриншоты, RuStore и поддержка.">
   <link rel="canonical" href="https://dinlade.github.io/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/title.ttf" as="font" type="font/ttf" crossorigin>
@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="style.css">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Истории Заречного">
-  <meta property="og:description" content="Industrial Empire и Заречный: три в ряд. Две игры об одном городе.">
+  <meta property="og:description" content="Три игры об одном городе. Industrial Empire, «Заречный: три в ряд» и «Почта Жужи».">
   <meta property="og:image" content="https://dinlade.github.io/assets/valley.webp">
   <meta property="og:url" content="https://dinlade.github.io/">
   <script src="gallery.js" defer></script>
@@ -43,7 +43,7 @@
       <div class="wrap">
         <p class="kicker">Игры для Android</p>
         <h1 id="heading">Истории<br><span>Заречного</span></h1>
-        <p class="story">Завод встал. В домах гаснет свет. Верните город к жизни в двух играх о Заречном.</p>
+        <p class="story">Завод встал. В домах гаснет свет. А на почте Жужу ждут 150 писем. Узнайте историю города в трёх играх.</p>
       </div>
     </section>
     <section id="games" class="wrap games" aria-label="Скачать игры">
@@ -71,6 +71,18 @@
           <a class="preview" href="#gallery" data-select="zarechny" aria-label="Скриншоты Заречный: три в ряд"><svg aria-hidden="true"><use href="#shots"/></svg>Скриншоты</a>
         </div>
       </article>
+      <article id="words">
+        <img class="game-icon" src="assets/words.webp" alt="" width="112" height="112">
+        <div class="game-title">
+          <h2>Почта Жужи</h2>
+          <p>Кроссворды <i></i> 150 писем</p>
+        </div>
+        <p class="intro">Что Лена спрятала в букваре Антона? Соединяйте буквы, открывайте письма и помогите Жуже раскрыть тайну старой записи.</p>
+        <div class="actions">
+          <span>Скоро в RuStore</span>
+          <a class="preview" href="#gallery" data-select="words" aria-label="Скриншоты игры Почта Жужи"><svg aria-hidden="true"><use href="#shots"/></svg>Скриншоты</a>
+        </div>
+      </article>
     </section>
     <section id="gallery" class="wrap gallery" aria-labelledby="screens-title">
       <div class="section-title">
@@ -78,6 +90,7 @@
         <div class="picker" role="group" aria-label="Выберите игру" hidden>
           <button data-select="empire" aria-pressed="true" aria-controls="factory-screens">Industrial Empire</button>
           <button data-select="zarechny" aria-pressed="false" aria-controls="puzzle-screens">Заречный: три в ряд</button>
+          <button data-select="words" aria-pressed="false" aria-controls="words-screens">Почта Жужи</button>
         </div>
       </div>
       <div class="pictures" data-gallery="empire" id="factory-screens" role="group" aria-label="Industrial Empire">
@@ -90,6 +103,11 @@
         <a href="assets/district.webp"><img src="assets/district.webp" width="1080" height="1920" alt="Карта Заречного и восстановление квартала" loading="lazy"></a>
         <a href="assets/raid.webp"><img src="assets/raid.webp" width="1080" height="1920" alt="Особое задание на игровом поле" loading="lazy"></a>
       </div>
+      <div class="pictures portrait" data-gallery="words" id="words-screens" role="group" aria-label="Почта Жужи">
+        <a href="assets/words-board.webp"><img src="assets/words-board.webp" width="1080" height="2400" alt="Первое слово в кроссворде из третьего письма" loading="lazy"></a>
+        <a href="assets/words-album.webp"><img src="assets/words-album.webp" width="1080" height="2400" alt="Альбом марок с письмом Лены" loading="lazy"></a>
+        <a href="assets/words-house.webp"><img src="assets/words-house.webp" width="1080" height="2400" alt="Жужа в домике у пасеки" loading="lazy"></a>
+      </div>
     </section>
   </main>
   <footer id="support">
@@ -101,6 +119,7 @@
       <div class="fineprint">
         <span>© 2026 Industrial Empire</span>
         <a href="privacy/">Конфиденциальность Industrial Empire</a>
+        <a href="privacy/words/">Конфиденциальность «Почты Жужи»</a>
         <a href="app-ads.txt">app-ads.txt</a>
       </div>
     </div>

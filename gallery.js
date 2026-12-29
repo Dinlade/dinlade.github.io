@@ -9,7 +9,7 @@ function selectGame(game) {
 for (const link of document.querySelectorAll('[data-select]')) {
   link.addEventListener('click', () => selectGame(link.dataset.select))
 }
-selectGame('empire')
+selectGame([...galleries].find(group => '#' + group.dataset.gallery === location.hash)?.dataset.gallery || 'empire')
 picker.hidden = false
 
 const dialog = document.querySelector('dialog')
