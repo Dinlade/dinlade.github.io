@@ -1,0 +1,23 @@
+{
+  "empire": {
+    "enabled": true,
+    "text": "Запустите первый конвейер и вырастите маленький завод в промышленную империю.",
+    "package": "com.industrialempire.game",
+    "start": "",
+    "end": ""
+  },
+  "zarechny": {
+    "enabled": true,
+    "text": "Собирайте детали по три в ряд, ремонтируйте дома и верните поезд в Заречный.",
+    "package": "com.industrialempire.zarechny",
+    "start": "",
+    "end": ""
+  },
+  "words": {
+    "enabled": false,
+    "text": "Составляйте слова и открывайте письма из прошлого Заречного.",
+    "package": "",
+    "start": "",
+    "end": ""
+  }
+}

@@ -225,3 +225,9 @@ dialog::backdrop { background: #030d12f2 }
   .pictures img { transition: transform .24s }
   .pictures a:hover img { transform: scale(1.035) }
 }
+
+.studio #games { margin: 0 auto; padding-top: 24px; max-width: 860px; grid-template-columns: 1fr }
+.studio #games h1 { font-size: clamp(36px, 6vw, 56px); margin: 0 }
+.studio #games p button { color: var(--orange); text-decoration: underline }
+.studio #words { grid-template-columns: auto 1fr }
+.studio #words .actions { grid-area: auto / 1 / auto / -1 }
