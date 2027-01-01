@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Наши игры · Управление</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <style>
 main.wrap{max-width:760px;padding:36px 0 64px}
 h1{font-size:clamp(38px,7vw,58px);margin:14px 0}
@@ -15,6 +15,8 @@ legend{font:28px Display;padding:0 6px}
 label{display:block;margin:10px 0}
 input,textarea{font:inherit;color:inherit;background:var(--ink);border:1px solid #56747f;border-radius:8px;padding:9px;width:100%;margin-top:5px}
 input[type=checkbox]{width:21px;height:21px;vertical-align:middle;accent-color:var(--orange)}
+textarea{resize:vertical;min-height:8em}
+@media(max-width:480px){fieldset{padding:10px}input[name=package]{font-size:15px}textarea{min-height:10em}}
 div{display:flex;gap:14px;flex-wrap:wrap}
 div label{flex:1;min-width:160px}
 button{color:var(--ink);background:var(--orange);border-radius:10px;padding:13px 20px;font-weight:bold}
@@ -23,7 +25,7 @@ button{color:var(--ink);background:var(--orange);border-radius:10px;padding:13px
 <a href="./">Industrial Empire Studio</a>
 <h1>Наши игры</h1>
 <p>Карточки для игроков RuStore. Игра, из которой пришёл игрок, скрывается автоматически. Даты включительно по Москве. Пустая дата снимает ограничение.</p>
-<div><a href="./?from=empire#games" target="_blank">Из Industrial Empire ↗</a><a href="./?from=zarechny#games" target="_blank">Из Заречного ↗</a></div>
+<div><a href="./?from=empire#games" target="_blank">Из Industrial Empire ↗</a><a href="./?from=zarechny#games" target="_blank">Из «Заречного» ↗</a><a href="./?from=words#games" target="_blank">Из «Слова: Почта Жужи» ↗</a></div>
 <template>
 <fieldset>
 <legend></legend>
@@ -34,7 +36,7 @@ button{color:var(--ink);background:var(--orange);border-radius:10px;padding:13px
 </fieldset>
 </template>
 <form id="editor"></form>
-<div><button form="editor" disabled value="empire">Предпросмотр из Industrial Empire</button><button form="editor" disabled value="zarechny">Предпросмотр из Заречного</button></div>
+<div><button form="editor" disabled value="empire">Предпросмотр из Industrial Empire</button><button form="editor" disabled value="zarechny">Предпросмотр из «Заречного»</button><button form="editor" disabled value="words">Предпросмотр из «Слова: Почта Жужи»</button></div>
 <p>Ссылки сверху показывают опубликованную версию. Для обновления скопируйте настройки, откройте файл в GitHub, замените его содержимое и подтвердите изменение. Нужны права на запись в репозиторий.</p>
 <div><button form="editor" disabled>Скопировать настройки</button><a href="https://github.com/Dinlade/dinlade.github.io/edit/main/games.json" target="_blank" rel="noopener">Открыть games.json в GitHub ↗</a></div>
 <p role="status">Загружаем настройки…</p>
@@ -44,7 +46,7 @@ button{color:var(--ink);background:var(--orange);border-radius:10px;padding:13px
 const form = document.querySelector('form')
 const message = document.querySelector('[role=status]')
 const output = document.querySelector('[readonly]')
-const titles = {empire:'Industrial Empire', zarechny:'Заречный: три в ряд', words:'Почта Жужи'}
+const titles = {empire:'Industrial Empire', zarechny:'Заречный: три в ряд', words:'Слова: Почта Жужи'}
 async function init(){
   const response = await fetch('games.json',{cache:'no-cache'})
   if(!response.ok) throw Error()

@@ -27,7 +27,7 @@ svg { width: 21px; height: 21px }
 .icons { position: absolute; width: 0; height: 0 }
 img { display: block }
 h1, h2, .brand { font: 1em/1 Display, sans-serif }
-.wrap { width: min(1180px, 88%); margin-inline: auto }
+.wrap { width: min(1220px, 92%); margin-inline: auto }
 header { background: #0b181e; border-bottom: 1px solid #ffffff24 }
 .bar, .brand, nav, .social, .social a, .actions, .actions a, .picker, .section-title, .contacts, .fineprint, .light-controls {
   display: flex;
@@ -44,10 +44,10 @@ nav a:hover, .social a:hover, .fineprint a:hover { color: var(--orange) }
 .hero {
   background:
     linear-gradient(0deg, var(--ink), transparent 25%),
-    linear-gradient(90deg, #041318eb, #041318aa 25%, #08161a20 55%, transparent 85%),
+    linear-gradient(90deg, #041318eb, #041318b8 25%, #08161a52 48%, transparent 77%),
     url(assets/valley.webp) 50% 41% / cover;
 }
-.hero .wrap { padding-block: clamp(58px, 5.2vw, 100px) clamp(145px, 11vw, 210px) }
+.hero .wrap { padding-block: clamp(44px, 4vw, 76px) clamp(128px, 10vw, 174px) }
 .kicker {
   display: flex;
   align-items: center;
@@ -66,56 +66,56 @@ nav a:hover, .social a:hover, .fineprint a:hover { color: var(--orange) }
   background: repeating-linear-gradient(90deg, var(--orange) 0 6px, transparent 6px 10px);
 }
 h1 {
-  font-size: clamp(85px, 8.4vw, 128px);
+  font-size: clamp(85px, 7.8vw, 120px);
   text-transform: uppercase;
   line-height: .88;
   margin-block: 20px;
   text-shadow: 0 3px 14px #091c2152;
 }
 h1 span { color: var(--orange) }
-.story { max-width: 375px; font-size: 22px; text-wrap: pretty; text-shadow: 0 2px 6px #000b }
+.story { max-width: 420px; font-size: 22px; text-wrap: pretty; text-shadow: 0 2px 6px #000b }
+.release { display: inline-flex; gap: 11px; align-items: center; margin-top: 20px; min-height: 44px; color: #ffcb8c; text-shadow: 0 2px 6px #000b }
+.release img { border-radius: 9px }
+.release svg { width: 16px; height: 16px; transform: rotate(90deg) }
+.release:hover { color: white }
 
 .games {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
   margin-top: -90px;
   scroll-margin-top: 20px;
 }
 article {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  scroll-margin-top: 20px;
   align-items: center;
-  gap: 12px 23px;
+  gap: 18px 14px;
   background: linear-gradient(145deg, #20363c, #12252d 75%);
   border: 1px solid #ffffff30;
   border-radius: 20px;
-  padding: clamp(22px, 2.15vw, 32px);
+  padding: clamp(18px, 1.7vw, 24px);
   box-shadow: 0 15px 32px #05101540;
 }
 .game-icon {
-  grid-row: span 2;
-  width: clamp(92px, 8.4vw, 114px);
+  width: clamp(64px, 5.6vw, 78px);
   height: auto;
   border-radius: 23%;
   box-shadow: 0 5px 16px #04101959;
 }
-.game-title { align-self: end }
-.game-title h2 { font-size: clamp(30px, 2.6vw, 40px); text-wrap: balance }
-.game-title p { margin-top: 6px; color: #ffc078; font-size: 17px }
-i { display: inline-block; vertical-align: middle; width: 4px; height: 4px; border-radius: 50%; background: currentColor; margin: 0 7px 3px }
-.intro { color: #d6e1e1; align-self: start; text-wrap: pretty; line-height: 1.33 }
-.actions { grid-column: 1/-1; gap: 14px; align-self: end; margin-top: 12px }
-#words { grid-column: 1/-1; scroll-margin-top: 20px; background: linear-gradient(115deg, #253f52, #182936) }
-#words .actions span { color: #ffc078 }
-@media (min-width: 1081px) {
-  #words { grid-template-columns: auto 1fr auto }
-  #words .actions { grid-area: 1 / 3 / 3; align-self: center; margin: 0 }
-  #words .preview { padding-inline: 18px }
-}
+.game-title h2 { font-size: clamp(24px, 2.17vw, 29px); text-wrap: balance }
+.game-title p { margin-top: 6px; color: #ffc078; font-size: 15px; text-wrap: balance }
+i { display: inline-block; vertical-align: middle; width: 3px; height: 3px; border-radius: 50%; background: currentColor; margin: 0 3px 3px }
+.intro { grid-column: 1/-1; color: #d6e1e1; align-self: start; text-wrap: pretty; line-height: 1.38 }
+.actions { grid-column: 1/-1; gap: 10px; align-self: end; margin-top: 4px }
+#words { background: linear-gradient(130deg, #253f52, #152936) }
+#zarechny { background: linear-gradient(130deg, #1d403f, #12282e) }
 .actions a {
   justify-content: center;
-  gap: 9px;
+  gap: 6px;
+  font-size: 16px;
   border-radius: 10px;
   height: 50px;
 }
@@ -145,6 +145,9 @@ footer { background: #081419; border-top: 1px solid var(--line) }
 .mail:hover { text-decoration: underline }
 .fineprint { flex-wrap: wrap; border-top: 1px solid var(--line); padding-block: 24px; gap: 24px; font-size: 16px; color: var(--muted) }
 .fineprint span { margin-right: auto }
+.fineprint nav { display: flex; flex-wrap: wrap; gap: 12px 22px }
+.fineprint nav span { color: #829fa5 }
+.fineprint nav a { text-decoration: underline; text-underline-offset: 4px }
 body:has(dialog[open]) { overflow: hidden }
 dialog { background: transparent; padding: 0; border: 0; max-width: 100%; max-height: 100%; color: var(--paper) }
 dialog::backdrop { background: #030d12f2 }
@@ -156,17 +159,21 @@ dialog::backdrop { background: #030d12f2 }
 .light-controls { max-width: 600px; margin: auto; gap: 12px; font-size: 16px; line-height: 1.2 }
 
 @media (max-width: 1080px) {
-  .wrap { width: 92% }
   .social span { display: none }
   .social { gap: 8px }
   .social a { width: 40px; justify-content: center }
-  .games { gap: 18px }
+  .games { grid-template-columns: 1fr; gap: 18px }
   article { gap: 14px 18px }
-  .game-icon { grid-row: auto; width: 78px }
-  .game-title { align-self: center }
-  .intro { grid-column: 1/-1 }
+  .game-icon { width: 78px }
   .actions { margin-top: 3px }
   .actions a { font-size: 17px }
+}
+@media (min-width: 736px) and (max-width: 1080px) {
+  article { grid-template-columns: auto 1fr 196px; grid-template-rows: auto 1fr; gap: 8px 18px }
+  .game-icon { grid-row: span 2 }
+  .actions { grid-area: 1 / 3 / 3; flex-direction: column; align-items: stretch; margin: 0; align-self: center }
+  .actions a { flex: auto; height: 46px }
+  .intro { grid-column: 2; font-size: 16px }
 }
 @media (max-width: 840px) {
   .hero { background-position: center, center, 65% 45% }
@@ -184,34 +191,39 @@ dialog::backdrop { background: #030d12f2 }
 @media (max-width: 735px) {
   nav { display: none }
   .bar { height: 62px }
-  .brand { font-size: 23px; gap: 7px }
+  .brand { font-size: clamp(20px, 6.2vw, 23px); gap: 7px }
   .brand img { width: 36px; height: auto }
   .hero {
     background:
-      linear-gradient(0deg, var(--ink) 3%, #071920e8 26%, #07192060 56%, transparent 77%),
-      linear-gradient(60deg, #071920a6, transparent 72%),
+      linear-gradient(180deg, transparent 15%, #0719208a 53%, var(--ink)) top / 100% clamp(340px, 68vw, 450px) no-repeat,
+      linear-gradient(60deg, #071920ad, transparent 78%),
       url(assets/valley.webp) 84% top / auto clamp(340px, 68vw, 450px) no-repeat;
   }
   .hero .wrap { padding-block: clamp(162px, 35vw, 230px) 36px }
-  .kicker { font-size: 14px }
+  .kicker { font-size: 13px; letter-spacing: .09em; gap: 8px }
   h1 { font-size: clamp(60px, 16vw, 85px); margin-block: 13px }
   .story { font-size: 19px; max-width: 330px }
   .games { grid-template-columns: 1fr; margin-top: 0 }
   .game-icon { width: clamp(64px, 19vw, 88px) }
   .game-title h2 { font-size: clamp(25px, 6.7vw, 34px) }
-  .game-title p { margin-top: 5px; font-size: 16px }
+  .game-title p { margin-top: 5px; font-size: 15px }
   .intro { font-size: 17px }
   article { padding: 18px 17px 20px; border-radius: 16px }
   .actions a { height: 46px }
   .gallery { padding-block: 42px 48px }
   .section-title { flex-direction: column; align-items: stretch; gap: 15px; margin-bottom: 18px }
   .section-title h2, .contacts h2 { font-size: 32px }
-  .picker button { padding: 10px 0; flex: 1 }
+  .picker button { padding: 10px 0; flex: 1; text-wrap: balance; font-size: 15px }
   .pictures { grid-template-columns: 1fr; gap: 12px }
   .pictures.portrait { grid-template-columns: repeat(3, 1fr); gap: 7px }
   .pictures a { border-radius: 9px }
   .contacts { padding-block: 32px }
-  .fineprint { flex-direction: column; align-items: flex-start }
+  .fineprint, .fineprint nav { flex-direction: column; align-items: flex-start }
+}
+@media (max-width: 350px) {
+  .actions svg { display: none }
+  .game-title p { font-size: 13px }
+  .mail { font-size: 20px }
 }
 @media (max-width: 375px) {
   .actions a { font-size: 15px }
@@ -229,5 +241,3 @@ dialog::backdrop { background: #030d12f2 }
 .studio #games { margin: 0 auto; padding-top: 24px; max-width: 860px; grid-template-columns: 1fr }
 .studio #games h1 { font-size: clamp(36px, 6vw, 56px); margin: 0 }
 .studio #games p button { color: var(--orange); text-decoration: underline }
-.studio #words { grid-template-columns: auto 1fr }
-.studio #words .actions { grid-area: auto / 1 / auto / -1 }

@@ -7,7 +7,8 @@ async function loadGames() {
   document.body.classList.add('studio')
   document.querySelector('.hero').hidden = true
   const heading = document.createElement('h1')
-  heading.textContent = document.title = 'Наши игры'
+  heading.textContent = 'Другие игры Заречного'
+  document.title = 'Другие игры Заречного в RuStore'
   section.prepend(heading)
   const status = document.createElement('p')
   status.textContent = 'Загружаем игры…'
@@ -39,10 +40,8 @@ async function loadGames() {
     const game = config?.[card.id]
     if (card.id === source || game?.enabled !== true || (game.start && today < game.start) ||
         (game.end && today > game.end) || !/^com\.industrialempire\.[a-z][a-z0-9_]*$/.test(game.package)) continue
-    const link = document.querySelector('a.download').cloneNode(true)
+    const link = card.querySelector('a.download')
     link.href = 'https://www.rustore.ru/catalog/app/' + game.package
-    link.setAttribute('aria-label', 'Скачать в RuStore ' + card.querySelector('h2').textContent)
-    card.querySelector('.actions').firstElementChild.replaceWith(link)
     if (game.text) card.querySelector('.intro').textContent = game.text
     card.hidden = false
     active.push(card.id)
